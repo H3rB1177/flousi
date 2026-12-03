@@ -31,7 +31,8 @@ const catOf=id=>S.cats.find(c=>c.id===id);
 try{const l=JSON.parse(localStorage.getItem(LS)||'null');if(l&&typeof l==='object')S=Object.assign(S,l)}catch(e){}
 
 function save(){
-  try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}
+  S.savedAt=Date.now();try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}
+  if(window.cloudSave)window.cloudSave();
   if(!ref)return;clearTimeout(timer);timer=setTimeout(flush,700);
 }
 async function flush(){

@@ -1,7 +1,7 @@
 // فلوسي وين راحت — المظهر والإعدادات
 // ---------- look ----------
 function lookSheet(){const u=ui();const seg=(nm,opts,val)=>`<div class="seg">${opts.map(([v,l])=>`<label><input type="radio" name="${nm}" value="${v}" ${val===v?'checked':''}><span>${l}</span></label>`).join('')}</div>`;
-  sheet(`<form id="lookF"><h2>المظهر والترتيب</h2>
+  sheet(`<form id="lookF"><h2>المظهر والترتيب</h2>${window.cloudUI?window.cloudUI():''}
   <label class="f">التطبيق لـ</label>${seg('fm',[['adult','الكبار'],['simple','مبسّط'],['kids','الأطفال']],u.fam||'adult')}
   <p class="note" style="margin:6px 0 0">«مبسّط»: أزرار وكلام أكبر وصفحات أقل. «الأطفال»: مصروف بدل راتب، وحصّالة وتحديات وأوسمة.</p>
   <label class="f">اللون</label><div class="sw">${PRESETS.map(([n,m,hh],i)=>`<label><input type="radio" name="pr" value="${i}" ${u.main.toLowerCase()===m?'checked':''}><span><i style="background:${PRESETS[i][3]?'linear-gradient(135deg,#ff8a3d,#e83e8c,#6a2be0)':m};--c2:${hh}"></i>${n}</span></label>`).join('')}</div>
