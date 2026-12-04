@@ -160,6 +160,18 @@ body.lux .wfront{background:linear-gradient(135deg,#f6e2a8,#d4a94f 55%,#9a6a12)}
 body.lux .chip input:checked+span{background:var(--acc)!important;color:light-dark(#fff,#1c1917)!important;border-color:var(--acc)!important}
 .bdg.off{opacity:.3!important;filter:grayscale(1) blur(.3px)}.bdg.off small::after{content:" · مقفل"}
 body.lux{--coral:light-dark(#c4262b,#ff6b6f)}body.lux .bub b{color:#7a4a05}
+
+/* v2 wallet skin: docs/design-system.md */
+body.lux{--bg:light-dark(#F5EEE1,#1A130E);--ink:light-dark(#1A130E,#F5EEE1);--mut:light-dark(#6E6153,#B5A898);--line:light-dark(rgba(154,107,18,.2),rgba(217,164,65,.18));--card:light-dark(#FFFBF3,#2B2018);--coral:light-dark(#B23E26,#E07A62)}
+html:has(body.lux){background:light-dark(#EDE3D1,#0f0b08)}
+body.lux .panel,body.lux .panel.tt{-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid var(--line);box-shadow:0 14px 30px -22px rgba(0,0,0,.5);border-radius:20px}
+body.lux h1,body.lux h2,body.lux h3,body.lux .big,body.lux .kf b,body.lux .daily b{font-family:"Reem Kufi","El Messiri",var(--font),serif}
+body.lux header.hero{position:relative;outline:1.5px dashed light-dark(rgba(154,107,18,.4),rgba(217,164,65,.45));outline-offset:-9px;background-image:var(--heroBg),repeating-linear-gradient(115deg,rgba(255,255,255,.015) 0 2px,transparent 2px 5px);padding-bottom:30px}
+body.lux header.hero::after{content:"";position:absolute;inset-inline:22px;bottom:12px;height:10px;border-radius:2px;pointer-events:none;opacity:.85;background:linear-gradient(45deg,transparent 35%,#D9A441 35% 45%,transparent 45% 55%,#D9A441 55% 65%,transparent 65%) 0 0/10px 10px,linear-gradient(-45deg,transparent 35%,#8c2f22 35% 45%,transparent 45% 55%,#8c2f22 55% 65%,transparent 65%) 0 0/10px 10px}
+body.lux .tabs{background:light-dark(rgba(245,238,225,.94),rgba(26,19,14,.94));border-top:1px solid var(--line)}
+body.lux .tabs a.on{color:light-dark(#9A6B12,#F2D58B);background:light-dark(rgba(217,164,65,.16),rgba(217,164,65,.1))}
+body.lux .hic{background:rgba(217,164,65,.12);color:light-dark(#9A6B12,#D9A441)}
+body.lux #splash{background:radial-gradient(circle at 50% 30%,#3a2a1d,#1A130E 70%)}body.lux .sname{color:#F2D58B;font-family:"Reem Kufi",serif}
 .spk{display:inline-grid;place-items:center;width:34px;height:34px;min-height:34px;padding:0;margin-inline-start:6px;vertical-align:middle;border-radius:50%;border:0;background:color-mix(in srgb,#6a2be0 14%,transparent);color:#6a2be0}.msg .spk{display:grid;margin-top:6px}
 .natban{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px!important;background:linear-gradient(135deg,color-mix(in srgb,#00843d 14%,var(--card)),color-mix(in srgb,#ef3340 10%,var(--card)))!important;border:2px solid color-mix(in srgb,#00843d 35%,transparent)}
 .natban h3{margin:0;font-size:17px}.natban p{margin:0;font-size:15px}.natfl svg{width:64px;height:38px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.2))}
