@@ -22,11 +22,11 @@ document.addEventListener('change',e=>{if(e.target.id==='bkFile'&&e.target.files
 // ---------- voice «فلوس» ----------
 let TTS=null,speaking=false;
 const voiceOK=()=>!!(TTS||('speechSynthesis' in window));
-function arVoice(){const vs=speechSynthesis.getVoices();return vs.find(v=>/^ar[-_](AE|SA)/i.test(v.lang))||vs.find(v=>/^ar/i.test(v.lang))||null}
+function arVoice(){const vs=speechSynthesis.getVoices();return vs.find(v=>/mariam|maryam|مريم/i.test(v.name))||vs.find(v=>/^ar[-_](AE|SA)/i.test(v.lang))||vs.find(v=>/^ar/i.test(v.lang))||null}
 function sayIt(text){text=String(text||'').replace(/[«»]/g,'').slice(0,1900);if(!text)return;
   if(TTS){TTS.speak(text,{voice:'airy',language:'ar'}).catch(e=>{if(e&&e.code==='not_granted'){TTS=null;render()}else if(e&&e.code!=='stopped')webSay(text)});return}
   webSay(text)}
-function webSay(text){try{if(!('speechSynthesis' in window)){toast('جوالك ما يدعم الصوت هني',null);return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ar-AE';const v=arVoice();if(v)u.voice=v;u.rate=1.02;u.pitch=1.25;speechSynthesis.speak(u)}catch(e){}}
+function webSay(text){try{if(!('speechSynthesis' in window)){toast('جوالك ما يدعم الصوت هني',null);return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ar-AE';const v=arVoice();if(v)u.voice=v;u.rate=1.02;u.pitch=1.1;speechSynthesis.speak(u)}catch(e){}}
 try{if('speechSynthesis' in window){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}}catch(e){}
 (async()=>{const C=window.claude;if(!C||!C.use)return;try{TTS=await C.use('tts')}catch(e){TTS=null}if(TTS)render()})();
 const DCAT='ديون وأقساط';
