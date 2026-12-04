@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>فلوسي وين راحت · شاشات v2</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Reem+Kufi:wght@600;700&display=swap">
+<style>
+:root{
+  --bg:#1A130E;--surface:#2B2018;--surface2:#352820;--gold:#D9A441;--gold-hi:#F2D58B;
+  --ink:#F5EEE1;--muted:#B5A898;--over:#E07A62;--under:#6CC49A;
+  --line:rgba(217,164,65,.18);
+  --h:"Reem Kufi",serif;--b:"IBM Plex Sans Arabic",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0f0b08;color:var(--ink);font:400 16px/1.6 var(--b);min-height:100vh;padding:32px 16px 64px}
+.intro{max-width:720px;margin:0 auto 28px;text-align:center}
+.intro h1{font:700 28px/1.3 var(--h);color:var(--gold-hi)}
+.intro p{color:var(--muted);font-size:15px;margin-top:6px}
+.stage{display:flex;flex-wrap:wrap;gap:28px;justify-content:center}
+.cap{text-align:center;color:var(--muted);font-size:14px;margin-top:10px}
+
+/* phone frame */
+.phone{width:375px;max-width:100%;height:780px;background:var(--bg);border-radius:44px;
+  border:1px solid #3a2c20;box-shadow:0 30px 60px rgba(0,0,0,.5);overflow:hidden;position:relative;
+  display:flex;flex-direction:column}
+.scroll{flex:1;overflow:hidden;padding:52px 18px 0}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.top h2{font:700 20px/1.2 var(--h)}
+.top small{display:block;color:var(--muted);font:400 13px var(--b)}
+.iconbtn{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--surface);
+  display:grid;place-items:center;color:var(--gold)}
+.iconbtn svg{width:20px;height:20px}
+
+/* wallet hero */
+.wallet{position:relative;border-radius:28px;padding:22px 22px 20px;
+  background:
+    radial-gradient(120% 80% at 100% 0%,rgba(242,213,139,.10),transparent 60%),
+    repeating-linear-gradient(115deg,rgba(255,255,255,.015) 0 2px,transparent 2px 5px),
+    linear-gradient(160deg,#3a2a1d,#251a12);
+  box-shadow:inset 0 1px 0 rgba(242,213,139,.15),0 14px 30px rgba(0,0,0,.35)}
+.wallet::before{content:"";position:absolute;inset:7px;border-radius:22px;border:1.5px dashed rgba(217,164,65,.45);pointer-events:none}
+.wallet .lbl{color:var(--muted);font-size:13px}
+.wallet .big{font:700 44px/1.1 var(--h);color:var(--gold-hi);letter-spacing:-.5px;margin:2px 0 14px}
+.wallet .big span{font-size:18px;color:var(--gold);margin-inline-start:6px}
+.wallet .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.wallet .row b{display:block;font:600 17px var(--h);color:var(--ink)}
+.wallet .row i{font-style:normal;color:var(--muted);font-size:12px}
+.clasp{position:absolute;left:-1px;top:34px;width:26px;height:46px;border-radius:0 14px 14px 0;
+  background:linear-gradient(90deg,#1d150f,#2e2117);border:1px solid rgba(217,164,65,.35);border-left:none}
+.clasp::after{content:"";position:absolute;right:7px;top:16px;width:10px;height:10px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,var(--gold-hi),var(--gold) 60%,#7a5414)}
+
+/* sadu band */
+.sadu{height:14px;margin:16px 4px;border-radius:3px;opacity:.9;
+  background:
+    linear-gradient(45deg,transparent 35%,var(--gold) 35% 45%,transparent 45% 55%,var(--gold) 55% 65%,transparent 65%) 0 0/14px 14px,
+    linear-gradient(-45deg,transparent 35%,#8c2f22 35% 45%,transparent 45% 55%,#8c2f22 55% 65%,transparent 65%) 0 0/14px 14px,
+    #2b2018}
+
+/* mascot line */
+.say{display:flex;gap:12px;align-items:center;background:var(--surface);border-radius:20px;padding:12px 14px}
+.say svg{flex:none;width:64px;height:64px}
+.say p{font-size:15px;line-height:1.5}
+.say p b{font:700 17px var(--h);color:var(--gold-hi)}
+
+/* quick add */
+.quick{margin-top:14px;display:flex;align-items:center;gap:10px;height:52px;border-radius:999px;
+  background:var(--surface2);border:1px solid var(--line);padding:0 8px 0 18px;color:var(--muted);font-size:15px}
+.quick .go{margin-inline-start:auto;width:40px;height:40px;border-radius:50%;background:var(--gold);color:#1A130E;display:grid;place-items:center}
+.quick .go svg{width:20px;height:20px}
+
+/* ledger */
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:20px 2px 8px}
+.sec h3{font:600 17px var(--h)}
+.sec a{color:var(--gold);font-size:14px;text-decoration:none}
+.ledger{background:var(--surface);border-radius:20px;padding:4px 16px;
+  -webkit-mask:radial-gradient(circle 6px at 50% 100%,transparent 98%,#000) 0 0/16px 100% repeat-x}
+.li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dashed rgba(181,168,152,.2)}
+.li:last-child{border-bottom:none}
+.li .ic{width:36px;height:36px;border-radius:12px;background:rgba(217,164,65,.1);color:var(--gold);display:grid;place-items:center;flex:none}
+.li .ic svg{width:18px;height:18px}
+.li .t{flex:1;min-width:0}
+.li .t b{display:block;font-weight:500;font-size:15px}
+.li .t i{font-style:normal;color:var(--muted);font-size:12.5px}
+.li .a{font:600 16px var(--h);direction:ltr}
+
+/* spend page */
+.chips{display:flex;gap:8px;margin-bottom:14px}
+.chip{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-size:14px;display:flex;align-items:center}
+.chip.on{background:var(--gold);color:#1A130E;border-color:var(--gold);font-weight:600}
+.cat{background:var(--surface);border-radius:20px;padding:14px 16px;margin-bottom:10px}
+.cat .h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.cat .h b{font-weight:500}
+.cat .h span{font:600 15px var(--h);direction:ltr}
+.cat .h span em{font-style:normal;color:var(--muted);font-weight:400;font-family:var(--b);font-size:13px}
+.bar{height:8px;border-radius:99px;background:rgba(245,238,225,.08);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--under)}
+.bar i.w{background:var(--gold)}
+.bar i.o{background:var(--over)}
+.cat small{display:block;color:var(--muted);font-size:12.5px;margin-top:6px}
+.cat small.o{color:var(--over)}
+.total{display:flex;justify-content:space-between;align-items:center;border-radius:20px;padding:14px 16px;margin-bottom:14px;
+  background:linear-gradient(160deg,#3a2a1d,#251a12);position:relative}
+.total::before{content:"";position:absolute;inset:5px;border-radius:16px;border:1px dashed rgba(217,164,65,.35)}
+.total b{font:700 26px var(--h);color:var(--gold-hi)}
+.total i{font-style:normal;color:var(--muted);font-size:13px}
+
+/* goals */
+.goal{background:var(--surface);border-radius:20px;padding:16px;margin-bottom:12px;display:flex;gap:14px;align-items:center}
+.ring{flex:none;width:76px;height:76px;position:relative}
+.ring svg{width:76px;height:76px;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:700 17px var(--h);color:var(--gold-hi)}
+.goal .t b{display:block;font:600 17px var(--h)}
+.goal .t p{color:var(--muted);font-size:13.5px}
+.goal .t .n{font:600 15px var(--h);color:var(--ink);margin-top:4px;direction:rtl}
+.goal .t .n em{font-style:normal;color:var(--muted);font-family:var(--b);font-weight:400;font-size:13px}
+.addg{height:52px;border-radius:14px;border:1.5px dashed rgba(217,164,65,.5);color:var(--gold);display:flex;align-items:center;justify-content:center;gap:8px;font-weight:500}
+.addg svg{width:18px;height:18px}
+
+/* tab bar */
+.tabs{height:84px;padding:8px 10px 26px;display:grid;grid-template-columns:repeat(5,1fr);
+  background:rgba(26,19,14,.92);border-top:1px solid var(--line)}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--muted);font-size:11.5px}
+.tab svg{width:22px;height:22px}
+.tab.on{color:var(--gold-hi)}
+.tab.on::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold);margin-bottom:1px;order:3}
+@media (prefers-reduced-motion:no-preference){
+  .wallet{animation:open .6s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes open{from{transform:perspective(900px) rotateX(18deg) translateY(12px);opacity:0}to{transform:none;opacity:1}}
+}
+</style>
+</head>
+<body>
+<div class="intro">
+  <h1>شكل التطبيق الجديد</h1>
+  <p>محفظة جلد بخياطة ذهبية، وشريط سدو واحد. هذي ٣ شاشات تجريبية بأرقام وهمية.</p>
+</div>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-cup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2M12 3v2"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14v-5l-2-5H7l-2 5zM5 12h14"/><circle cx="8" cy="17" r="1.8"/><circle cx="16" cy="17" r="1.8"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18h2" stroke-linecap="round"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h11L21 8H6.2"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></symbol>
+  </defs>
+</svg>
+
+<div class="stage">
+
+<!-- HOME -->
+<div>
+<div class="phone">
+  <div class="scroll">
+    <div class="top">
+      <div><small>مساء الخير</small><h2>فلوسي وين راحت</h2></div>
+      <div class="iconbtn" aria-label="الإعدادات"><svg><use href="#i-gear"/></svg></div>
+    </div>
+
+    <div class="wallet">
+      <div class="clasp"></div>
+      <div class="lbl">معك الحين</div>
+      <div class="big">2,340<span>درهم</span></div>
+      <div class="row">
+        <div><b>2,160</b><i>صرفت</i></div>
+        <div><b>4,500</b><i>جاية يوم 27</i></div>
+        <div><b>23</b><i>يوم باقي</i></div>
+      </div>
+    </div>
+
+    <div class="sadu" aria-hidden="true"></div>
+
+    <div class="say">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="6" y="14" width="52" height="40" rx="10" fill="#6b4423"/>
+        <rect x="6" y="14" width="52" height="40" rx="10" fill="none" stroke="#D9A441" stroke-width="1.4" stroke-dasharray="3 2.5" transform="translate(0 0)" opacity=".8"/>
+        <path d="M6 24c0-5.5 4.5-10 10-10h32c5.5 0 10 4.5 10 10v2H6z" fill="#7d5130"/>
+        <rect x="44" y="28" width="14" height="12" rx="4" fill="#4f3119"/>
+        <circle cx="51" cy="34" r="2.6" fill="#F2D58B"/>
+        <circle cx="21" cy="35" r="3.2" fill="#1A130E"/><circle cx="33" cy="35" r="3.2" fill="#1A130E"/>
+        <circle cx="22" cy="34" r="1" fill="#fff"/><circle cx="34" cy="34" r="1" fill="#fff"/>
+        <path d="M22 43q5 4 10 0" stroke="#1A130E" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <circle cx="16" cy="41" r="2.6" fill="#e0866a" opacity=".55"/><circle cx="38" cy="41" r="2.6" fill="#e0866a" opacity=".55"/>
+      </svg>
+      <p>تقدر تصرف <b>101 درهم</b> اليوم وتظل مرتاح لين الراتب.</p>
+    </div>
+
+    <div class="quick">
+      <span>اكتب: قهوة 18</span>
+      <span class="go" aria-label="إضافة"><svg><use href="#i-plus"/></svg></span>
+    </div>
+
+    <div class="sec"><h3>آخر المصاريف</h3><a href="#">الكل</a></div>
+    <div class="ledger">
+      <div class="li"><span class="ic"><svg><use href="#i-cup"/></svg></span><div class="t"><b>قهوة</b><i>اليوم · مطاعم</i></div><span class="a">18-</span></div>
+      <div class="li"><span class="ic"><svg><use href="#i-car"/></svg></span><div class="t"><b>بترول</b><i>أمس · مواصلات</i></div><span class="a">120-</span></div>
+      <div class="li"><span class="ic"><svg><use href="#i-cart"/></svg></span><div class="t"><b>كارفور</b><i>الثلاثاء · بيت</i></div><span class="a">264-</span></div>
+    </div>
+  </div>
+  <nav class="tabs">
+    <span class="tab on"><svg><use href="#i-home"/></svg>الرئيسية</span>
+    <span class="tab"><svg><use href="#i-list"/></svg>المصاريف</span>
+    <span class="tab"><svg><use href="#i-target"/></svg>الأهداف</span>
+    <span class="tab"><svg><use href="#i-cal"/></svg>الالتزامات</span>
+    <span class="tab"><svg><use href="#i-chart"/></svg>التقارير</span>
+  </nav>
+</div>
+<div class="cap">الرئيسية</div>
+</div>
+
+<!-- SPEND -->
+<div>
+<div class="phone">
+  <div class="scroll">
+    <div class="top">
+      <div><small>من 27 نوفمبر لين 8 ديسمبر</small><h2>المصاريف</h2></div>
+      <div class="iconbtn" aria-label="إضافة"><svg><use href="#i-plus"/></svg></div>
+    </div>
+    <div class="chips"><span class="chip on">الدفعة الحالية</span><span class="chip">الشهر</span><span class="chip">الأسبوع</span></div>
+    <div class="total"><div><i>صرفت لين الحين</i><br><b>2,160 درهم</b></div><i>من 3,400 مخطط</i></div>
+
+    <div class="cat"><div class="h"><b>مطاعم وقهوة</b><span>540 <em>/ 600</em></span></div><div class="bar"><i class="w" style="width:90%"></i></div><small>باقي 60 درهم</small></div>
+    <div class="cat"><div class="h"><b>مواصلات</b><span>320 <em>/ 500</em></span></div><div class="bar"><i style="width:64%"></i></div><small>باقي 180 درهم</small></div>
+    <div class="cat"><div class="h"><b>بيت</b><span>780 <em>/ 900</em></span></div><div class="bar"><i style="width:87%"></i></div><small>باقي 120 درهم</small></div>
+    <div class="cat"><div class="h"><b>تسوق</b><span>520 <em>/ 400</em></span></div><div class="bar"><i class="o" style="width:100%"></i></div><small class="o">زدت 120 درهم عن الحد</small></div>
+  </div>
+  <nav class="tabs">
+    <span class="tab"><svg><use href="#i-home"/></svg>الرئيسية</span>
+    <span class="tab on"><svg><use href="#i-list"/></svg>المصاريف</span>
+    <span class="tab"><svg><use href="#i-target"/></svg>الأهداف</span>
+    <span class="tab"><svg><use href="#i-cal"/></svg>الالتزامات</span>
+    <span class="tab"><svg><use href="#i-chart"/></svg>التقارير</span>
+  </nav>
+</div>
+<div class="cap">المصاريف</div>
+</div>
+
+<!-- GOALS -->
+<div>
+<div class="phone">
+  <div class="scroll">
+    <div class="top">
+      <div><small>تجمع 650 درهم بالشهر</small><h2>الأهداف</h2></div>
+      <div class="iconbtn" aria-label="هدف جديد"><svg><use href="#i-plus"/></svg></div>
+    </div>
+
+    <div class="goal">
+      <div class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="rgba(245,238,225,.08)" stroke-width="3.5"/><circle cx="18" cy="18" r="15.5" fill="none" stroke="#D9A441" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="66 97.4"/></svg><b>68%</b></div>
+      <div class="t"><b>سماعة</b><p>توصلها تقريباً 20 ديسمبر</p><div class="n">680 <em>من 1,000 درهم</em></div></div>
+    </div>
+    <div class="goal">
+      <div class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="rgba(245,238,225,.08)" stroke-width="3.5"/><circle cx="18" cy="18" r="15.5" fill="none" stroke="#6CC49A" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="30 97.4"/></svg><b>31%</b></div>
+      <div class="t"><b>صندوق الطوارئ</b><p>هدفك راتب ٣ شهور</p><div class="n">4,200 <em>من 13,500 درهم</em></div></div>
+    </div>
+    <div class="goal">
+      <div class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="rgba(245,238,225,.08)" stroke-width="3.5"/><circle cx="18" cy="18" r="15.5" fill="none" stroke="#D9A441" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="12 97.4"/></svg><b>12%</b></div>
+      <div class="t"><b>سفرة جورجيا</b><p>باقي ٥ شهور</p><div class="n">600 <em>من 5,000 درهم</em></div></div>
+    </div>
+    <div class="addg"><svg><use href="#i-plus"/></svg>هدف جديد</div>
+  </div>
+  <nav class="tabs">
+    <span class="tab"><svg><use href="#i-home"/></svg>الرئيسية</span>
+    <span class="tab"><svg><use href="#i-list"/></svg>المصاريف</span>
+    <span class="tab on"><svg><use href="#i-target"/></svg>الأهداف</span>
+    <span class="tab"><svg><use href="#i-cal"/></svg>الالتزامات</span>
+    <span class="tab"><svg><use href="#i-chart"/></svg>التقارير</span>
+  </nav>
+</div>
+<div class="cap">الأهداف</div>
+</div>
+
+</div>
+</body>
+</html>
