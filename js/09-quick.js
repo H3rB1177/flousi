@@ -36,7 +36,7 @@ async function aiParse(text,images){const B=$('qBusy');if(B){B.hidden=false;B.te
   try{const r=await sample.json(prompt,images?{images,modelTier:'default'}:{modelTier:'quick'});const arr=(Array.isArray(r)?r:[]).filter(x=>x.type!=='salary').map(x=>({k:x.type==='in'?'in':'out',a:Number(x.amount),c:(findCat(x.category)||{}).id||guessCat(x.note),t:String(x.note||''),d:/^\d{4}-\d{2}-\d{2}$/.test(String(x.date||''))?String(x.date):ymd(new Date())})).filter(x=>x.a>0);
     if(B)B.hidden=true;if(!arr.length){if(B){B.hidden=false;B.textContent='ما لقيت مصاريف واضحة، جرب مرة ثانية أو سجلها يدوي.'}return}reviewSheet(arr)}
   catch(e){if(B){B.hidden=false;B.textContent={not_granted:'لازم تسمح للتطبيق يستخدم Claude عشان هالميزة.',rate_limited:'وصلت الحد، جرب بعد شوي.',image_rejected:'الصورة ما انقبلت، جرب صورة ثانية.'}[e.code]||'ما قدرت أقرأها، جرب مرة ثانية.'}}}
-function localSms(text){return text.split(/\n+/).map(l=>{const m=normN(l).match(/(?:aed|درهم|د\.إ)\s*([\d,]+(?:\.\d+)?)|([\d,]+(?:\.\d+)?)\s*(?:aed|درهم|د\.إ)/i);if(!m)return null;const a=parseFloat((m[1]||m[2]).replace(/,/g,''));const at=l.match(/(?:at|لدى|في|عند)\s+([^\s,.]+(?:\s[^\s,.]+)?)/i);const note=at?at[1]:'';const isIn=/credited|deposit|received|refund|cashback|إيداع|ايداع|وارد|استرداد|استرجاع|أضيف|اضيف/i.test(l);if(/salary|راتب/i.test(l)&&isIn)return null;return a>0?{k:isIn?'in':'out',a,t:note,c:guessCat(note),d:ymd(new Date())}:null}).filter(Boolean)}
+function localSms(text){return text.split(/\n+/).map(l=>{if(/balance|available|avl\.?\s*bal|رصيد|otp|one.?time|رمز|verification|code|عرض|offer/i.test(l))return null;const m=normN(l).match(/(?:aed|درهم|د\.إ)\s*([\d,]+(?:\.\d+)?)|([\d,]+(?:\.\d+)?)\s*(?:aed|درهم|د\.إ)/i);if(!m)return null;const a=parseFloat((m[1]||m[2]).replace(/,/g,''));const at=l.match(/(?:at|لدى|في|عند)\s+([^\s,]+(?:\s[^\s,]+)?)/i);const note=at?at[1].replace(/[.]+$/,''):'';const isIn=/credited|deposit|received|refund|cashback|إيداع|ايداع|وارد|استرداد|استرجاع|أضيف|اضيف/i.test(l);if(/salary|راتب/i.test(l)&&isIn)return null;return a>0?{k:isIn?'in':'out',a,t:note,c:guessCat(note),d:ymd(new Date())}:null}).filter(Boolean)}
 function reviewSheet(arr){qPending=arr;sheet(`<form id="rvF"><h2>راجع قبل لا أسجّل (${arr.length})</h2>${(()=>{const o=sum(arr.filter(x=>x.k!=='in')),n=sum(arr.filter(x=>x.k==='in'));return`<div class="dsum" style="margin:8px 0"><div class="dbox o"><span>صرفت</span><b>${fmt(o)} <span class="cur">درهم</span></b></div><div class="dbox i"><span>زاد عندك</span><b>${fmt(n)} <span class="cur">درهم</span></b></div></div>`})()}<p class="note" style="margin:0">عدّل أي شي غلط، وشيل الصح عن اللي ما تبيه.</p>
   ${arr.map((x,i)=>`<div class="rv"><input type="checkbox" name="rk" value="${i}" checked aria-label="سجّل"><div class="g3"><select data-rk="${i}" style="grid-column:1/-1"><option value="out" ${x.k!=='in'?'selected':''}>صرفت</option><option value="in" ${x.k==='in'?'selected':''}>زاد عندي (دخل)</option></select><input class="num" data-ra="${i}" inputmode="decimal" value="${x.a}"><select data-rc="${i}">${S.cats.map(c=>`<option value="${c.id}" ${c.id===x.c?'selected':''}>${esc(c.n)}</option>`).join('')}</select><input data-rt="${i}" value="${esc(x.t)}" placeholder="ملاحظة"><input type="date" data-rd="${i}" value="${x.d}"></div></div>`).join('')}
   <div class="btns"><button type="button" id="close">إلغاء</button><button class="pri" style="margin:0" type="submit">سجّل المختار</button></div></form>`)}
@@ -73,9 +73,12 @@ function renderSetup(){
    <button class="pri lime" type="submit">ابدأ</button></form>`;
 }
 
-function sheet(html){$('sbox').innerHTML=html;$('sheet').classList.add('on');$('fab').classList.add('open');const f=$('sbox').querySelector('input');if(f)setTimeout(()=>f.focus(),50)}
-function closeSheet(){$('sheet').classList.remove('on');$('fab').classList.remove('open')}
-function toast(msg,fn){{const z=$('tmz');if(z)z.innerHTML=buddySVG(/حذف|انحذف/.test(msg)?'ok':/مبروك|وصلت|خلصت/.test(msg)?'party':'happy',34,true)}$('tmsg').textContent=msg;undoFn=fn;$('undo').style.display=fn?'':'none';$('toast').classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('on'),5000)}
+let sheetOpener=null;const BEHIND=()=>document.querySelectorAll('body>header,body>section,body>nav,#fab,#appbar');
+function sheet(html){if(!$('sheet').classList.contains('on'))sheetOpener=document.activeElement;$('sbox').innerHTML=html;const t=$('sbox').querySelector('h2');if(t)t.id='sheetT';
+  $('sbox').querySelectorAll('.seg,.sw,.cks').forEach(g=>{g.setAttribute('role',g.classList.contains('cks')?'group':'radiogroup');const l=g.previousElementSibling;if(l&&l.classList.contains('f'))g.setAttribute('aria-label',l.textContent.trim())});
+  $('sheet').classList.add('on');$('fab').classList.add('open');BEHIND().forEach(e=>e.inert=true);const f=$('sbox').querySelector('input:not([type=radio]):not([type=checkbox]),button');if(f)setTimeout(()=>f.focus(),60)}
+function closeSheet(){$('sheet').classList.remove('on');$('fab').classList.remove('open');BEHIND().forEach(e=>e.inert=false);if(sheetOpener&&sheetOpener.focus&&document.contains(sheetOpener))sheetOpener.focus();sheetOpener=null}
+function toast(msg,fn){{const z=$('tmz');if(z)z.innerHTML=buddySVG(/حذف|انحذف/.test(msg)?'ok':/مبروك|وصلت|خلصت/.test(msg)?'party':'happy',34,true)}$('tmsg').textContent=msg;undoFn=fn;$('undo').style.display=fn?'':'none';$('toast').classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('on'),fn?10000:5000)}
 const num=v=>{const n=parseFloat(String(v).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[,،]/g,''));return isFinite(n)?n:NaN};
 
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
@@ -106,7 +109,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,.sheet');
 document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();go(a.dataset.go)}});
 document.addEventListener('change',e=>{if(e.target.name==='c')selCat=e.target.value;
   if(e.target.name==='pm'){const f=e.target.form,two=e.target.value==='2';f.querySelectorAll('.p2,.p2l').forEach(x=>x.hidden=!two)}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();if((e.key==='Enter'||e.key===' ')&&e.target.id==='buddy'){e.preventDefault();e.target.querySelector('svg').dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 
 
 function ask(){}
@@ -141,7 +144,8 @@ function hideSplash(){const s=$('splash');if(s&&!s.classList.contains('off')){s.
 setTimeout(hideSplash,matchMedia('(prefers-reduced-motion: reduce)').matches?300:2600);
 let deskApi=null;(async()=>{const C=window.claude;if(!C||!C.use)return;try{deskApi=await C.use('desktop');const st=deskApi&&deskApi.install?await deskApi.install.state():null;if(st!=='available')deskApi=null}catch(e){deskApi=null}})();
 {const b=$('fsBtn');if(b)b.hidden=!fsOK}
-if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>render())}catch(e){}
+if('serviceWorker' in navigator){const hadSW=!!navigator.serviceWorker.controller;addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadSW&&!window._swReloaded){window._swReloaded=1;location.reload()}})}
 render();
 (async()=>{
   const C=window.claude;if(!C||!C.use){setSt('محفوظ على جوالك');render();return}
@@ -152,7 +156,7 @@ render();
     const r=db.doc('data/users/'+id+'/budget');
     const snap=await Promise.race([r.get(),new Promise((_,j)=>setTimeout(()=>j(new Error('timeout')),10000))]);
     ref=r;
-    if(snap.exists){const d=snap.data();S=Object.assign({salary:0,payday:1,cats:[],ex:[]},JSON.parse(JSON.stringify(d)));try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}setSt('محفوظ')}
+    if(snap.exists){const d=snap.data();S=clean(JSON.parse(JSON.stringify(d)));try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}setSt('محفوظ')}
     else if(S.salary){setSt('');flush()}else setSt('');
     render();
   }catch(e){setSt('ما قدرت أوصل للحفظ، البيانات على هذا الجهاز');render()}

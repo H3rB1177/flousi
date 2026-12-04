@@ -39,7 +39,7 @@ function buddyMsgs(o){const d=fmt(o.allow),t=fmt(o.spT);
   if(o.spT>o.allow*.8&&o.spT>0)return['ok',[`انتبه، صرفت اليوم ${t} من ${d}`,'قربت توصل حد اليوم، خفف شوي']];
   return['happy',[`ماشي زين! تقدر تصرف ${d} درهم اليوم`,`باقي ${o.dl} ${o.dl===1?'يوم':o.dl<11?'أيام':'يوم'} على الراتب، وأنت ماشي صح`,'فلوسك بأمان معي، كمّل كذا',o.spT?`صرفت اليوم ${t} بس، شاطر`:'ولا درهم اليوم للحين، ما شاء الله']]}
 let lastBuddy='';function buddyHTML(o){if(document.body.classList.contains('kids')&&0)return'';const[m,arr]=buddyMsgs(o);const msg=arr[buddyIdx%arr.length];lastBuddy=greet()+'. '+msg;
-  const oc2=occasion();return`<div class="buddy${oc2&&oc2[0]==='payday'?' payday':''}" id="buddy" role="button" aria-label="فلوس يكلمك">${buddySVG(m)}<div class="bub"><b>${greet()}${S.uname?'، '+esc(S.uname):''}</b>${esc(msg)}${voiceOK()?`<button class="spk" id="spkB" aria-label="اسمع «فلوس»"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>`:''}</div></div>`}
+  const oc2=occasion();return`<div class="buddy${oc2&&oc2[0]==='payday'?' payday':''}" id="buddy" tabindex="0" role="button" aria-label="فلوس يكلمك">${buddySVG(m)}<div class="bub"><b>${greet()}${S.uname?'، '+esc(S.uname):''}</b>${esc(msg)}${voiceOK()?`<button class="spk" id="spkB" aria-label="اسمع «فلوس»"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>`:''}</div></div>`}
 document.addEventListener('click',e=>{if(e.target.closest('#spkB')){e.stopPropagation();sayIt(lastBuddy);return}const b=e.target.closest('#buddy');if(!b)return;if(new Date().getHours()<6&&!buddyWoke){buddyWoke=1}else buddyIdx++;sfx('pop');render();const nb=$('buddy');if(nb){nb.classList.add(REACT[Math.floor(Math.random()*REACT.length)])}if(ui().voice)sayIt(lastBuddy)});
 // ---------- streak & level ----------
 function openStreak(){const o=new Set(S.opens||[]);let s=0;const d=new Date();d.setHours(0,0,0,0);while(o.has(ymd(d))){s++;d.setDate(d.getDate()-1)}return s}
@@ -52,7 +52,7 @@ function wStreak(){const s=openStreak(),X=xpInfo(),o=new Set(S.opens||[]),t=new 
    <div><div class="lvl"><strong>مستوى ${X.lv+1}: ${X.title}</strong><span>${fmt(X.xp)} نقطة</span></div><div class="xp"><i style="width:${Math.round(X.pc*100)}%"></i></div>
    <div class="left">${s>1?`${s} أيام ورا بعض! لا تكسر السلسلة`:s===1?'بدأت سلسلتك! تعال بكرة عشان تكبر':'افتح التطبيق كل يوم عشان تبني سلسلة'} · باقي ${fmt(X.toNext)} نقطة للمستوى الجاي</div>
    <div class="wk7">${wk}</div></div></div></div>`}
-function markOpen(){if(!S.salary)return;const t=ymd(new Date());S.opens=S.opens||[];if(!S.opens.includes(t)){S.opens.push(t);S.opens=S.opens.slice(-120);save()}}
+function markOpen(){if(!S.salary)return;const t=ymd(new Date());S.opens=S.opens||[];if(!S.opens.includes(t)){S.opens.push(t);S.opens=S.opens.slice(-120);save(1)}}
 // ---------- sound ----------
 let AC=null;function sfx(kind){try{if(!ui().sound)return;AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t0=AC.currentTime;
   const seq={coin:[[1318,0,.09],[1760,.08,.22]],pop:[[880,0,.08],[1320,.05,.1]],party:[[784,0,.12],[988,.1,.12],[1175,.2,.12],[1568,.3,.35]]}[kind]||[];

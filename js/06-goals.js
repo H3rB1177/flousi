@@ -46,7 +46,7 @@ function alertsList(P,by){const out=[],t=P.today,soon=day=>{if(!day)return null;
   if(S.ex.length>20&&(!S.bkAt||(Date.now()-parse(S.bkAt))/864e5>30))out.push(['warn','صار لك فترة ما سويت نسخة احتياطية. سوّها من ⚙️']);
   (S.bills||[]).forEach(b=>{if(billPaid(b,P))return;const d=soon(b.day);if(d!==null&&d<=5)out.push(['warn',`فاتورة ${b.n} (${fmt(b.a)} درهم) ${d===0?'اليوم':'بعد '+d+(d===1?' يوم':' أيام')}`])});
   (S.debts||[]).filter(d=>d.dir!=='in'&&left(d)>0&&d.inst&&d.day).forEach(d=>{const paidNow=(d.hist||[]).some(h=>h.d>=P.S&&h.d<P.E);if(paidNow)return;const n=soon(d.day);if(n!==null&&n<=5)out.push(['warn',`قسط ${d.n} (${fmt(d.inst)} درهم) ${n===0?'اليوم':'بعد '+n+(n===1?' يوم':' أيام')}`])});
-  S.cats.forEach(c=>{const sp=by[c.id]||0;if(c.b>0&&sp>c.b)out.push(['bad',`بند ${c.n} زايد ${fmt(sp-c.b)} درهم عن الميزانية`]);else if(c.b>0&&sp>=c.b*.85)out.push(['warn',`بند ${c.n} قرّب يخلص: باقي ${fmt(c.b-sp)} درهم`])});
+  S.cats.forEach(c=>{const sp=by[c.id]||0;if(c.b>0&&sp>c.b)out.push(['bad',`بند ${c.n} زايد ${fmt(sp-c.b)} درهم عن الميزانية`]);else if(c.b>0&&sp===c.b)out.push(['warn',`بند ${c.n} خلصت ميزانيته هالشهر`]);else if(c.b>0&&sp>=c.b*.85)out.push(['warn',`بند ${c.n} قرّب يخلص: باقي ${fmt(c.b-sp)} درهم`])});
   const n=Math.round((P.e-P.s)/864e5),el=Math.max(1,Math.round((t-P.s)/864e5)+1),spent=Object.values(by).reduce((a,v)=>a+v,0);
   if(spent>S.salary*(el/n)*1.15&&spent>0)out.push(['bad',`تصرف أسرع من المعدل: صرفت ${Math.round(spent/S.salary*100)}% من راتبك وما مر غير ${Math.round(el/n*100)}% من الشهر`]);
   (S.goals||[]).forEach(g=>{if(gLeft(g)===0)return;if(g.date){const m=monthsTo(g.date);if(m<=1)out.push(['warn',`هدف ${g.n} موعده قريب، باقي ${fmt(gLeft(g))} درهم`])}});

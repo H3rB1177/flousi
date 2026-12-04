@@ -14,7 +14,7 @@ function motion(pageChanged){countUp($('hero'));countUp(document.querySelector('
   if(pageChanged){stagger();drawRings($('hero'));drawRings(document.querySelector('.pg.on'));growBars(document.querySelector('.pg.on'))}
   else document.querySelectorAll('.pg.on .wrap>*,.pg.on .home>*,.pg.on .goals>*,.pg.on .badges>*').forEach(el=>el.style.animation='none');
   if(justAdded&&Date.now()-justAdded<1500){const r=document.querySelector('.pg.on .ex');if(r)r.classList.add('new');justAdded=0}
-  const nb=badges().filter(b=>b[2]).length;if(S.nb!=null&&nb>S.nb){setTimeout(()=>{confetti();toast('مبروك! فتحت وسام جديد',null)},400);document.querySelectorAll('.bdg:not(.off)').forEach(b=>{b.style.animation='';b.classList.add('unl')})}if(S.nb!==nb){S.nb=nb;try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}}
+  const nb=badges().filter(b=>b[2]).length;if(S.nb!=null&&nb>S.nb){setTimeout(()=>{confetti();toast('مبروك! فتحت وسام جديد',null)},400);document.querySelectorAll('.bdg:not(.off)').forEach(b=>{b.style.animation='';b.classList.add('unl')})}if(S.nb!==nb){S.nb=nb;save(1)}}
 function flyCoin(){if(RM)return;const from=document.activeElement&&document.activeElement.getBoundingClientRect?document.activeElement.getBoundingClientRect():{left:innerWidth/2,top:innerHeight-150,width:0,height:0};
   const ring=document.querySelector('header .ring')||$('appbar');const to=ring.getBoundingClientRect(),c=document.createElement('div');c.className='coin';c.textContent='د';document.body.append(c);
   const x0=from.left+from.width/2-15,y0=from.top+from.height/2-15,x1=to.left+to.width/2-15,y1=Math.max(10,to.top+to.height/2-15);

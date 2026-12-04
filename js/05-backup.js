@@ -12,7 +12,7 @@ function bkImportSheet(){sheet(`<h2>استرجع نسخة</h2><p class="note" st
   <div class="btns"><button type="button" id="close">إلغاء</button><button type="button" class="pri" style="margin:0" id="bkGo">استرجع</button></div>`)}
 function bkApply(txt){let o;try{o=JSON.parse(txt)}catch(e){toast('الملف مو نسخة صحيحة',null);return}const d=o&&o.app==='flousi'&&o.data?o.data:o;
   if(!d||typeof d!=='object'||!Array.isArray(d.ex)||!Array.isArray(d.cats)){toast('الملف مو نسخة من «فلوسي»',null);return}
-  const snap=JSON.stringify(S);S=Object.assign({salary:0,payday:1,cats:[],ex:[]},d);save();closeSheet();render();toast('رجعت بياناتك: '+S.ex.length+' مصروف',()=>{S=JSON.parse(snap)});confetti(40)}
+  const snap=JSON.stringify(S);S=clean(d);save();closeSheet();render();toast('رجعت بياناتك: '+S.ex.length+' مصروف',()=>{S=JSON.parse(snap)});confetti(40)}
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
   if(t.id==='bkOut'){closeSheet();setTimeout(bkExport,60)}
   if(t.id==='bkIn'){bkImportSheet()}

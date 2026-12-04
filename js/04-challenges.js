@@ -10,7 +10,7 @@ const WCH=[
  {id:'logdaily',t:'افتح التطبيق كل يوم',d:'افتح «فلوسي» 7 أيام ورا بعض وسجّل مصاريفك',calc:(L,W)=>{const o=new Set(S.opens||[]);let c=0;for(let d=new Date(W.s);d<=W.t;d.setDate(d.getDate()+1))if(o.has(ymd(d)))c++;return{p:c/7,txt:`${c} من 7 أيام`}}}];
 function curChal(){const W=weekRange(),seed=Math.floor(W.s.getTime()/6048e5);S.wc=S.wc||{};const off=S.wc.k===W.key?(S.wc.o||0):0;return{W,c:WCH[(seed+off)%WCH.length]}}
 function wWeekChal(){const{W,c}=curChal(),L=S.ex.filter(x=>x.d>=W.S&&x.d<W.E),r=c.calc(L,W),pc=Math.max(0,Math.min(1,r.p)),done=pc>=1,left=Math.round((W.e-W.t)/864e5);
-  S.wcDone=S.wcDone||[];if(done&&!S.wcDone.includes(W.key)){S.wcDone.push(W.key);setTimeout(()=>{confetti(90);toast('مبروك! خلصت تحدي الأسبوع (+150 نقطة)',null)},500);try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}save()}
+  S.wcDone=S.wcDone||[];if(done&&!S.wcDone.includes(W.key)){S.wcDone.push(W.key);setTimeout(()=>{confetti(90);toast('مبروك! خلصت تحدي الأسبوع (+150 نقطة)',null)},500);save(1)}
   return`<div class="panel"><div class="ph"><h2>تحدي الأسبوع</h2>${done?'':'<button id="wcSkip">غيّر التحدي</button>'}</div>
    <p style="margin:0;font-size:18px;font-weight:700">${c.t}</p><p class="note" style="margin:4px 0 8px">${c.d}</p>
    <div class="xp" style="height:14px"><i style="width:${Math.round(pc*100)}%;${r.fail?'background:var(--coral)':''}"></i></div>
@@ -49,9 +49,9 @@ document.addEventListener('click',e=>{if(e.target.closest('#wrapOpen')){wOpen();
 // ---------- national day ----------
 const NATN=new Date().getFullYear()-1971;
 const FLAG='<svg class="flagw" viewBox="0 0 120 72" aria-hidden="true"><defs><clipPath id="fwc"><path class="fwp" d="M0 6 Q30 0 60 6 T120 6 V66 Q90 72 60 66 T0 66Z"/></clipPath></defs><g clip-path="url(#fwc)"><rect width="120" height="24" y="0" fill="#00843d"/><rect width="120" height="24" y="24" fill="#fff"/><rect width="120" height="24" y="48" fill="#111"/><rect width="32" height="72" fill="#ef3340"/></g></svg>';
-function wNatl(){S.natl=S.natl||[];const y=new Date().getFullYear();if(!S.natl.includes(y)){S.natl.push(y);save()}
-  return`<div class="panel natban"><div class="natfl">${FLAG}</div><div><h3>عيد الاتحاد الـ${NATN} 🇦🇪</h3><p>كل عام والإمارات بخير، ودام عزّك يا وطن. «فلوس» لابسة لكم العلم!</p><button class="pri" id="natBtn" style="margin-top:10px">احتفل مع «فلوس»</button></div></div>`}
+function wNatl(){S.natl=S.natl||[];const y=new Date().getFullYear();if(!S.natl.includes(y)){S.natl.push(y);save(1)}
+  return`<div class="panel natban"><div class="natfl">${FLAG}</div><div><h3>عيد الاتحاد الـ${NATN}</h3><button class="linkb" id="natBtn" style="color:inherit;padding:0">احتفل مع «فلوس»</button></div><button class="x" id="natX" aria-label="إخفاء">×</button></div>`}
 function fireworks(){if(RM)return;const cols=['#ef3340','#00843d','#ffffff','#ffd23f'];for(let b=0;b<5;b++){const cx=40+Math.random()*(Math.min(innerWidth,460)-80)+(innerWidth>460?(innerWidth-460)/2:0),cy=80+Math.random()*innerHeight*.4;
   setTimeout(()=>{for(let i=0;i<26;i++){const d=document.createElement('i');d.className='confetti';d.style.cssText=`left:${cx}px;top:${cy}px;width:6px;height:6px;border-radius:50%;background:${cols[(i+b)%cols.length]};box-shadow:0 0 8px ${cols[(i+b)%cols.length]}`;document.body.append(d);
    const a=i/26*Math.PI*2,r=70+Math.random()*60;const an=d.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r+40}px) scale(.3)`,opacity:0}],{duration:1100+Math.random()*400,easing:'cubic-bezier(.1,.7,.3,1)'});an.onfinish=()=>d.remove()}sfx('pop')},b*260)}}
-document.addEventListener('click',e=>{if(e.target.closest('#natBtn')){fireworks();setTimeout(()=>confetti(80),900);buddyParty=Date.now();setTimeout(render,1400)}});
+document.addEventListener('click',e=>{if(e.target.closest('#natX')){S.natlHide=new Date().getFullYear();save(1);render();return}if(e.target.closest('#natBtn')){fireworks();setTimeout(()=>confetti(80),900);buddyParty=Date.now();setTimeout(render,1400)}});
