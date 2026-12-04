@@ -43,7 +43,7 @@ function billSheet(b){sheet(`<form id="billF" data-id="${b?b.id:''}"><h2>${b?'ت
 // ---------- alerts ----------
 function alertsList(P,by){const out=[],t=P.today,soon=day=>{if(!day)return null;for(const k of[0,1]){const x=new Date(t.getFullYear(),t.getMonth()+k,Math.min(day,dim(t.getFullYear(),t.getMonth()+k)));if(x>=t)return Math.round((x-t)/864e5)}return null};
   if(off!==0)return out;
-  if(S.ex.length>20&&(!S.bkAt||(Date.now()-parse(S.bkAt))/864e5>30))out.push(['warn','صار لك فترة ما سويت نسخة احتياطية. سوّها من ⚙️'])
+  if(S.ex.length>20&&(!S.bkAt||(Date.now()-parse(S.bkAt))/864e5>30))out.push(['warn','صار لك فترة ما سويت نسخة احتياطية. سوّها من ⚙️']);
   (S.bills||[]).forEach(b=>{if(billPaid(b,P))return;const d=soon(b.day);if(d!==null&&d<=5)out.push(['warn',`فاتورة ${b.n} (${fmt(b.a)} درهم) ${d===0?'اليوم':'بعد '+d+(d===1?' يوم':' أيام')}`])});
   (S.debts||[]).filter(d=>d.dir!=='in'&&left(d)>0&&d.inst&&d.day).forEach(d=>{const paidNow=(d.hist||[]).some(h=>h.d>=P.S&&h.d<P.E);if(paidNow)return;const n=soon(d.day);if(n!==null&&n<=5)out.push(['warn',`قسط ${d.n} (${fmt(d.inst)} درهم) ${n===0?'اليوم':'بعد '+n+(n===1?' يوم':' أيام')}`])});
   S.cats.forEach(c=>{const sp=by[c.id]||0;if(c.b>0&&sp>c.b)out.push(['bad',`بند ${c.n} زايد ${fmt(sp-c.b)} درهم عن الميزانية`]);else if(c.b>0&&sp>=c.b*.85)out.push(['warn',`بند ${c.n} قرّب يخلص: باقي ${fmt(c.b-sp)} درهم`])});
