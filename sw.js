@@ -1,4 +1,4 @@
-const C='flousi-38fcb6c3',CORE=['./','index.html','css/app.css','js/01-core.js','js/02-motion.js','js/03-buddy.js','js/04-challenges.js','js/05-backup.js','js/06-goals.js','js/07-settings.js','js/08-insights.js','js/09-quick.js','js/10-cloud.js','manifest.webmanifest','icon-192.png','icon-512.png'];
+const C='flousi-da7e3758',CORE=['./','index.html','css/app.css','js/01-core.js','js/02-motion.js','js/03-buddy.js','js/04-challenges.js','js/05-backup.js','js/06-goals.js','js/07-settings.js','js/08-insights.js','js/09-quick.js','js/10-cloud.js','manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;

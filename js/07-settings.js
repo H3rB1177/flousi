@@ -4,8 +4,9 @@ function lookSheet(){const u=ui();const seg=(nm,opts,val)=>`<div class="seg">${o
   sheet(`<form id="lookF"><h2>المظهر والترتيب</h2>${window.cloudUI?window.cloudUI():''}
   <label class="f">التطبيق لـ</label>${seg('fm',[['adult','الكبار'],['simple','مبسّط'],['kids','الأطفال']],u.fam||'adult')}
   <p class="note" style="margin:6px 0 0">«مبسّط»: أزرار وكلام أكبر وصفحات أقل. «الأطفال»: مصروف بدل راتب، وحصّالة وتحديات وأوسمة.</p>
-  <label class="f">اللون</label><div class="sw">${PRESETS.map(([n,m,hh],i)=>`<label><input type="radio" name="pr" value="${i}" ${u.main.toLowerCase()===m?'checked':''}><span><i style="background:${PRESETS[i][3]?'linear-gradient(135deg,#ff8a3d,#e83e8c,#6a2be0)':m};--c2:${hh}"></i>${n}</span></label>`).join('')}</div>
+  <label class="f">اللون</label><div class="sw">${PRESETS.map(([n,m,hh],i)=>`<label><input type="radio" name="pr" value="${i}" ${(PRESETS[i][3]===2?u.lux:!u.lux&&u.main.toLowerCase()===m)?'checked':''}><span><i style="background:${PRESETS[i][3]===2?'linear-gradient(135deg,#1c1917 45%,#e8c77a)':PRESETS[i][3]?'linear-gradient(135deg,#ff8a3d,#e83e8c,#6a2be0)':m};--c2:${hh}"></i>${n}</span></label>`).join('')}</div>
   <label class="f">ثيم المناسبات (عيد الاتحاد، رمضان، العيد)</label>${seg('occ',[['1','شغّال'],['0','مسكّر']],String(u.occ??1))}
+  <label class="f">«فلوس» تتكلم بصوت لما تضغط عليها</label>${seg('vc',[['1','إيه'],['0','لا']],String(u.voice??1))}
   <label class="f">الأصوات</label>${seg('snd',[['1','شغّالة'],['0','بدون صوت']],String(u.sound??1))}
   <label class="f">الوضع</label>${seg('md',[['auto','تلقائي'],['light','فاتح'],['dark','داكن']],u.mode)}
   <label class="f">حجم الكلام</label>${seg('sz',[['sm','صغير'],['md','عادي'],['lg','كبير'],['xl','كبير جداً']],u.size)}
@@ -20,7 +21,7 @@ function lookSheet(){const u=ui();const seg=(nm,opts,val)=>`<div class="seg">${o
 document.addEventListener('submit',e=>{const f=e.target;
   if(f.id==='lookF'){e.preventDefault();const v=n=>(f.querySelector(`input[name=${n}]:checked`)||{}).value;const u=ui(),pr=PRESETS[+v('pr')];
     const home=[...f.querySelectorAll('input[name=hw]:checked')].map(x=>x.value),order=u.home.filter(k=>home.includes(k)).concat(home.filter(k=>!u.home.includes(k)));
-    S.ui=Object.assign(u,{picked:1,hv2:1,hv3:1,occ:v('occ')==='0'?0:1,sound:v('snd')==='0'?0:1,fam:v('fm')||u.fam,grad:pr?(pr[3]?1:0):u.grad,size:(v('fm')&&v('fm')!=='adult'&&u.fam==='adult'&&(v('sz')||u.size)==='md')?'lg':(v('sz')||u.size),main:pr?pr[1]:u.main,hi:pr?pr[2]:u.hi,mode:v('md')||u.mode,font:v('ft')||u.font,corners:v('cr')||u.corners,name:$('an').value.trim()||UIDEF.name,start:$('sp').value,home:order});save();closeSheet();render()}
+    S.ui=Object.assign(u,{lx1:1,lux:pr?(pr[3]===2?1:0):u.lux,picked:1,hv2:1,hv3:1,voice:v('vc')==='0'?0:1,occ:v('occ')==='0'?0:1,sound:v('snd')==='0'?0:1,fam:v('fm')||u.fam,grad:pr?(pr[3]===1?1:0):u.grad,size:(v('fm')&&v('fm')!=='adult'&&u.fam==='adult'&&(v('sz')||u.size)==='md')?'lg':(v('sz')||u.size),main:pr?pr[1]:u.main,hi:pr?pr[2]:u.hi,mode:v('md')||u.mode,font:v('ft')||u.font,corners:v('cr')||u.corners,name:$('an').value.trim()||UIDEF.name,start:$('sp').value,home:order});save();closeSheet();render()}
   if(f.id==='goalF'){e.preventDefault();const n=$('gn').value.trim(),t=num($('gt').value);if(!n){$('gn').focus();return}if(!(t>0)){$('gt').focus();return}
     S.goals=S.goals||[];const g=goalOf(f.dataset.id),v={n,target:t,saved:Math.max(0,num($('gs').value)||0),date:$('gd').value||''};if(g)Object.assign(g,v);else S.goals.push({id:uid(),...v,c:GC[S.goals.length%GC.length],hist:[]});save();closeSheet();render()}
   if(f.id==='gaddF'){e.preventDefault();const g=goalOf(f.dataset.id),a=num($('ga').value);if(!g||!(a>0)){$('ga').focus();return}const snap=JSON.stringify(S);goalAdd(g,a,ymd(new Date()),$('glog').checked);save();closeSheet();render();

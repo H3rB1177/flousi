@@ -19,6 +19,16 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
   if(t.id==='bkCopy'){navigator.clipboard.writeText($('bkT').value).then(()=>{t.textContent='✓ انتسخ'},()=>{$('bkT').select();t.textContent='حددته لك، انسخه'})}
   if(t.id==='bkGo'){const v=$('bkP').value.trim();if(v)bkApply(v);else toast('اختار ملف أو الصق النص',null)}});
 document.addEventListener('change',e=>{if(e.target.id==='bkFile'&&e.target.files[0]){e.target.files[0].text().then(bkApply)}});
+// ---------- voice «فلوس» ----------
+let TTS=null,speaking=false;
+const voiceOK=()=>!!(TTS||('speechSynthesis' in window));
+function arVoice(){const vs=speechSynthesis.getVoices();return vs.find(v=>/^ar[-_](AE|SA)/i.test(v.lang))||vs.find(v=>/^ar/i.test(v.lang))||null}
+function sayIt(text){text=String(text||'').replace(/[«»]/g,'').slice(0,1900);if(!text)return;
+  if(TTS){TTS.speak(text,{voice:'airy',language:'ar'}).catch(e=>{if(e&&e.code==='not_granted'){TTS=null;render()}else if(e&&e.code!=='stopped')webSay(text)});return}
+  webSay(text)}
+function webSay(text){try{if(!('speechSynthesis' in window)){toast('جوالك ما يدعم الصوت هني',null);return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ar-AE';const v=arVoice();if(v)u.voice=v;u.rate=1.02;u.pitch=1.25;speechSynthesis.speak(u)}catch(e){}}
+try{if('speechSynthesis' in window){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}}catch(e){}
+(async()=>{const C=window.claude;if(!C||!C.use)return;try{TTS=await C.use('tts')}catch(e){TTS=null}if(TTS)render()})();
 const DCAT='ديون وأقساط';
 const left=d=>Math.max(0,(+d.total||0)-(+d.paid||0));
 function debtPanel(){const D=S.debts||[],o=D.filter(d=>d.dir!=='in'),i=D.filter(d=>d.dir==='in');
